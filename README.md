@@ -11,7 +11,7 @@ A blood banking website (HTML, CSS, JavaScript) with a Supabase database and fre
 - Admin panel: approve or reject hospitals, edit blood availability, delete donors, requests, camps and hospitals, download a PDF report
 
 ## Folder
-- `index.html`: the whole website (your Supabase URL and anon key are at the top of its script)
+- `bloodconnect/`: the whole website (Vite + React). Your Supabase URL and anon key are at the top of `bloodconnect/src/main.js`; the page markup is in `bloodconnect/src/app.jsx`
 - `supabase/schema.sql`: creates the database (run once)
 - `supabase/email-trigger.sql`: connects the database to the email script (run last)
 - `email/Code.gs`: the Google Apps Script that sends the emails
@@ -43,7 +43,7 @@ A blood banking website (HTML, CSS, JavaScript) with a Supabase database and fre
 10. Open `supabase/email-trigger.sql`, replace `YOUR_WEB_APP_URL` and `YOUR_SECRET` (the same text as step 7), paste it in the SQL Editor and run it.
 
 ### Part 4: Publish the website
-11. On Netlify open your site > **Deploys** and drag the whole `blood-connect` folder onto the upload area.
+11. In `bloodconnect/` run `npm install` then `npm run build`. On Netlify open your site > **Deploys** and drag the generated `bloodconnect/dist` folder onto the upload area.
 
 ### Part 5: Test everything
 12. Log in with the admin email: the Admin panel opens.
